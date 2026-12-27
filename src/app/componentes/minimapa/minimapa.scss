@@ -1,0 +1,9 @@
+:host { position: relative; display: block; }
+.mapa { position: absolute; inset: 0; background: #e8eaed; }
+.mapa { isolation: isolate; }
+app-buscador { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 1000; }
+.volver {
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%); z-index: 1000;
+  padding: 11px 18px; border: 0; border-radius: 22px; background: #1a73e8; color: #fff;
+  font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}

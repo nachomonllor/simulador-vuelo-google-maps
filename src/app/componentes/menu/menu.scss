@@ -1,0 +1,22 @@
+:host {
+  position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; overflow: auto;
+  background: rgba(8, 16, 26, .8);
+}
+form { background: #14263a; padding: 26px; border-radius: 14px; width: min(440px, 88vw); }
+h1 { margin: 0 0 14px; font-size: 28px; }
+label { display: block; margin: 14px 0 6px; font-size: 15px; }
+select, input {
+  width: 100%; box-sizing: border-box; padding: 11px; font-size: 16px; color: #fff;
+  border-radius: 8px; border: 1px solid #4a6480; background: #0d1b2a;
+}
+p { font-size: 14px; line-height: 1.5; color: #b9c9d9; margin: 8px 0 0; }
+a { color: #8fcbff; }
+.error { color: #ffb0a0; }
+button {
+  margin: 18px 0; width: 100%; padding: 13px; font-size: 17px; font-weight: 700; border: 0;
+  border-radius: 8px; background: #ffb52e; color: #1b1300; cursor: pointer;
+  &:disabled { opacity: .6; cursor: wait; }
+}
+dl { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 6px 10px; margin: 0; font-size: 14px; }
+dt { font-weight: 700; color: #ffcf70; }
+dd { margin: 0; color: #b9c9d9; }

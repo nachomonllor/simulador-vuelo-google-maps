@@ -1,0 +1,8 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1b2a; }
+body { font-family: system-ui, sans-serif; color: #fff; }
+
+// Botón que Leaflet crea dentro del globito del mapa
+.volar-aca {
+  padding: 10px 16px; border: 0; border-radius: 18px; background: #1a73e8; color: #fff;
+  font: 600 15px system-ui, sans-serif; cursor: pointer;
+}

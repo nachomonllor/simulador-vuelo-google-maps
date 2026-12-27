@@ -1,0 +1,21 @@
+<section class="vuelo">
+  <div #vista class="vista"></div>
+  <app-hud [hidden]="enMenu()" />
+  @if (!enMenu()) {
+    <p class="estado">{{ fps() }} FPS · {{ conSonido() ? 'Sonido' : 'Sin sonido' }} (N) · Menú (M)</p>
+  }
+  @if (destino() && !enMenu()) {
+    <p class="ayuda">
+      @if (piloto.llego()) { Llegaste. Das vueltas alrededor del destino · }
+      @if (piloto.activo()) { Flechas: tomar el control } @else { A: piloto automático }
+      · V: {{ mirando() ? 'mirar adelante' : 'mirar al destino' }}
+    </p>
+  }
+  @if (pausa() && !enMenu()) { <p class="aviso">Pausa</p> }
+</section>
+
+<app-minimapa (viajar)="viajar($event)" (cancelar)="cancelarViaje()" />
+
+@if (enMenu()) {
+  <app-menu [cargando]="cargando()" [error]="error()" (volar)="empezar($event)" />
+}

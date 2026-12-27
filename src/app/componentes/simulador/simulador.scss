@@ -1,0 +1,19 @@
+:host { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 27vw, 460px); height: 100vh; }
+.vuelo { position: relative; overflow: hidden; }
+.vista { position: absolute; inset: 0; }
+[hidden] { display: none; }
+.estado {
+  position: absolute; top: 10px; left: 10px; margin: 0; padding: 5px 10px; font-size: 13px;
+  border-radius: 6px; background: rgba(10, 20, 32, .6);
+}
+.ayuda {
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%); margin: 0; padding: 7px 14px; font-size: 14px;
+  border-radius: 6px; background: rgba(10, 20, 32, .65); white-space: nowrap;
+}
+.aviso {
+  position: absolute; top: 60%; left: 0; right: 0; margin: 0; text-align: center;
+  font-size: 34px; font-weight: 700; text-shadow: 0 2px 10px #000;
+}
+@media (max-width: 760px) {
+  :host { grid-template: minmax(0, 1fr) 34vh / 1fr; }
+}

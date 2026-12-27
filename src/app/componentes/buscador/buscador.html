@@ -1,0 +1,20 @@
+<form (ngSubmit)="buscar()" role="search">
+  <input name="destino" type="text" autocomplete="off" aria-label="Destino" placeholder="Calle, altura y localidad"
+         [ngModel]="texto()" (ngModelChange)="texto.set($event)">
+  <button type="submit" [disabled]="buscando()">{{ buscando() ? 'Buscando…' : 'Buscar' }}</button>
+</form>
+
+@if (mensaje()) { <p role="status">{{ mensaje() }}</p> }
+
+@if (resultados().length) {
+  <ul>
+    @for (r of resultados(); track $index) {
+      <li><button type="button" (click)="elegir(r)">{{ r.nombre }}</button></li>
+    }
+  </ul>
+} @else if (destinos.destino(); as d) {
+  <p class="actual">
+    <span>Destino: <b>{{ d.nombre }}</b></span>
+    <button type="button" (click)="cancelado.emit()">Quitar</button>
+  </p>
+}

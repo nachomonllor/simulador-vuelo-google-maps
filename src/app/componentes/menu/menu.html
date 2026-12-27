@@ -1,0 +1,38 @@
+<form (ngSubmit)="enviar()">
+  <h1>Vuelo 3D</h1>
+
+  <label for="lugar">¿Dónde volamos?</label>
+  <select id="lugar" name="lugar" [ngModel]="indice()" (ngModelChange)="indice.set($event)">
+    @for (lugar of lugares; track lugar.nombre) {
+      <option [ngValue]="$index">{{ lugar.nombre }}</option>
+    }
+  </select>
+
+  <label for="token">Token de Cesium ion</label>
+  <input id="token" name="token" type="password" autocomplete="off" placeholder="Vacío = foto satelital plana"
+         [ngModel]="token()" (ngModelChange)="token.set($event)">
+  <p>
+    Con token se cargan los edificios 3D de Google. Es gratis en
+    <a href="https://ion.cesium.com/tokens" target="_blank" rel="noopener">ion.cesium.com</a>.
+    Queda guardado solo en este navegador.
+  </p>
+
+  <p>El destino se elige en el mapa de la derecha: escribí una dirección o hacé clic.</p>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  <button type="submit" [disabled]="cargando()">{{ cargando() ? 'Cargando…' : 'Volar' }}</button>
+
+  <dl>
+    <dt>↓</dt><dd>tirar de la palanca: sube</dd>
+    <dt>↑</dt><dd>empujar la palanca: baja</dd>
+    <dt>← →</dt><dd>girar</dd>
+    <dt>W S</dt><dd>más / menos motor</dd>
+    <dt>A</dt><dd>piloto automático</dd>
+    <dt>V</dt><dd>mirar al destino</dd>
+    <dt>N</dt><dd>sonido</dd>
+    <dt>P</dt><dd>pausa</dd>
+    <dt>R</dt><dd>reiniciar</dd>
+    <dt>M</dt><dd>este menú</dd>
+  </dl>
+</form>
