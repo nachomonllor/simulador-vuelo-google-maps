@@ -1,10 +1,14 @@
 <section class="vuelo">
   <div #vista class="vista"></div>
-  <app-hud [hidden]="enMenu()" />
-  @if (!enMenu()) {
+  <app-hud [hidden]="enMenu() || vehiculo() === 'auto'" />
+  @if (!enMenu() && vehiculo() === 'auto') { <app-tablero-auto [datos]="tablero()" [aviso]="calles.aviso()" /> }
+  @if (!enMenu() && esTactil) {
+    <app-mandos-tactiles [enAuto]="vehiculo() === 'auto'" [hayDestino]="!!destino()" [automatico]="piloto.activo()" [mirando]="mirando()"
+                         [pausa]="pausa()" [conSonido]="conSonido()" (accion)="hacer($event)" />
+  } @else if (!enMenu()) {
     <p class="estado">{{ fps() }} FPS · {{ conSonido() ? 'Sonido' : 'Sin sonido' }} (N) · Menú (M)</p>
   }
-  @if (destino() && !enMenu()) {
+  @if (destino() && !enMenu() && !esTactil && vehiculo() === 'avion') {
     <p class="ayuda">
       @if (piloto.llego()) { Llegaste. Das vueltas alrededor del destino · }
       @if (piloto.activo()) { Flechas: tomar el control } @else { A: piloto automático }
@@ -14,7 +18,7 @@
   @if (pausa() && !enMenu()) { <p class="aviso">Pausa</p> }
 </section>
 
-<app-minimapa (viajar)="viajar($event)" (cancelar)="cancelarViaje()" />
+<app-minimapa [enAuto]="vehiculo() === 'auto'" (viajar)="viajar($event)" (cancelar)="cancelarViaje()" />
 
 @if (enMenu()) {
   <app-menu [cargando]="cargando()" [error]="error()" (volar)="empezar($event)" />

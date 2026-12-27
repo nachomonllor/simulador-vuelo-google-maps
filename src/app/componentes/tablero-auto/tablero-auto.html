@@ -1,0 +1,9 @@
+@if (aviso()) { <p class="aviso" role="status">{{ aviso() }}</p> }
+<div class="caja">
+  <p class="calle">{{ datos().calle }}</p>
+  <div class="fila">
+    <b>{{ datos().kmh }}</b><span>km/h</span>
+    <strong>{{ datos().marcha < 0 ? 'R' : datos().marcha }}</strong>
+  </div>
+  <div class="rpm"><i [style.transform]="'scaleX(' + datos().rpm + ')'" [class.rojo]="datos().rpm > 0.88"></i></div>
+</div>

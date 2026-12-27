@@ -1,5 +1,5 @@
 <div #mapa class="mapa"></div>
 <app-buscador (elegido)="viajar.emit($event)" (cancelado)="cancelar.emit()" />
 @if (!siguiendo()) {
-  <button type="button" class="volver" (click)="siguiendo.set(true)">Volver al avión</button>
+  <button type="button" class="volver" (click)="siguiendo.set(true)">{{ enAuto() ? 'Volver al auto' : 'Volver al avión' }}</button>
 }

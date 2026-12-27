@@ -31,7 +31,7 @@ export class VueloService {
     vel: 0, velVertical: 0, acelerador: 0.4, motor: 0.4, g: 1,
   };
 
-  reiniciar(lugar: Lugar, piso: number): void {
+  reiniciar(lugar: Omit<Lugar, 'calle'>, piso: number): void {
     const acelerador = this.motorPara(500 / 3.6);
     Object.assign(this.estado, {
       lat: lugar.lat, lon: lugar.lon, piso, alt: piso + lugar.alt, rumbo: lugar.rumbo * RAD,

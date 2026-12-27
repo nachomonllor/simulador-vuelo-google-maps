@@ -1,8 +1,10 @@
 import { Component, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ES_TACTIL } from '../../servicios/dispositivo';
+import { Vehiculo } from '../../modelos/estado-auto';
 import { LUGARES, Lugar } from '../../modelos/lugares';
 
-export interface Partida { lugar: Lugar; token: string; }
+export interface Partida { lugar: Lugar; token: string; vehiculo: Vehiculo; }
 
 const CLAVE = 'cesiumToken';
 
@@ -18,12 +20,15 @@ export class Menu {
   readonly volar = output<Partida>();
 
   readonly lugares = LUGARES;
+  readonly esTactil = ES_TACTIL;
+  readonly vehiculo = signal<Vehiculo>(localStorage.getItem('vehiculo') === 'auto' ? 'auto' : 'avion');
   readonly indice = signal(0);
   readonly token = signal(localStorage.getItem(CLAVE) ?? '');
 
   enviar(): void {
     const token = this.token().trim();
     localStorage.setItem(CLAVE, token);
-    this.volar.emit({ lugar: LUGARES[this.indice()], token });
+    localStorage.setItem('vehiculo', this.vehiculo());
+    this.volar.emit({ lugar: LUGARES[this.indice()], token, vehiculo: this.vehiculo() });
   }
 }

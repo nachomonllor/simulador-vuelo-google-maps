@@ -1,0 +1,27 @@
+<div class="acciones">
+  @if (enAuto()) {
+    <button type="button" (click)="accion.emit('camara')">Cámara</button>
+  } @else if (hayDestino()) {
+    <button type="button" [class.activo]="automatico()" [attr.aria-pressed]="automatico()" (click)="accion.emit('piloto')">Auto</button>
+    <button type="button" [class.activo]="mirando()" [attr.aria-pressed]="mirando()" (click)="accion.emit('mirar')">Mirar</button>
+  }
+  <button type="button" (click)="accion.emit('pausa')">{{ pausa() ? 'Seguir' : 'Pausa' }}</button>
+  <button type="button" [class.activo]="conSonido()" [attr.aria-pressed]="conSonido()" (click)="accion.emit('sonido')">Sonido</button>
+  <button type="button" (click)="accion.emit('menu')">Menú</button>
+</div>
+
+<div class="palanca" role="group" aria-label="Palanca: hacia abajo sube, hacia arriba baja, a los costados gira"
+     (pointerdown)="moverPalanca($event)" (pointermove)="moverPalanca($event)"
+     (pointerup)="soltarPalanca()" (pointercancel)="soltarPalanca()">
+  <span class="perilla" [style.transform]="'translate(' + perilla().x * 38 + 'px,' + perilla().y * 38 + 'px)'"></span>
+</div>
+
+@if (!enAuto()) {
+<div class="motor">
+  <button type="button" aria-label="Más motor" (pointerdown)="motor($event, 'KeyW')"
+          (pointerup)="soltarMotor('KeyW')" (pointercancel)="soltarMotor('KeyW')">+</button>
+  <span>Motor</span>
+  <button type="button" aria-label="Menos motor" (pointerdown)="motor($event, 'KeyS')"
+          (pointerup)="soltarMotor('KeyS')" (pointercancel)="soltarMotor('KeyS')">−</button>
+</div>
+}

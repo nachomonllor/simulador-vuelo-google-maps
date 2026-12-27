@@ -1,0 +1,17 @@
+:host { position: absolute; inset: 0; pointer-events: none; font-variant-numeric: tabular-nums; }
+.caja {
+  position: absolute; right: 14px; bottom: 44px; width: 200px; padding: 10px 16px 14px; border-radius: 12px; background: rgba(10, 20, 32, .72);
+}
+.calle { margin: 0 0 2px; min-height: 20px; font-size: 15px; font-weight: 600; color: #ffcf70; }
+.fila { display: flex; align-items: baseline; gap: 6px; font-size: 14px; }
+.fila b { min-width: 2.9ch; font-size: 48px; line-height: 1; text-align: right; }
+.fila strong { margin-left: auto; font-size: 28px; }
+.rpm { margin-top: 8px; height: 8px; overflow: hidden; border-radius: 4px; background: rgba(255, 255, 255, .18); }
+.rpm i { display: block; height: 100%; transform-origin: left; background: #7fd38a; }
+.rpm i.rojo { background: #ff5a42; }
+.aviso {
+  position: absolute; top: 56px; left: 50%; transform: translateX(-50%); margin: 0; padding: 7px 14px; border-radius: 6px;
+  background: rgba(120, 60, 20, .85); font-size: 14px; text-align: center;
+}
+:host(.tactil) .caja { width: 140px; padding: 6px 12px 10px; }
+:host(.tactil) .fila b { font-size: 32px; }
